@@ -1,0 +1,117 @@
+/*
+  rootemojis. Christmas theme, the quiet kind. Only active while <html> has the class "xmas" (js/theme.js, switch in the header).
+  Palette: deep evergreen, matte gold, warm cream. No bright colors, no cut-outs, just fine gold lines, soft light and slow, fine snow.
+  Z-index scale: header 40, snow 38.
+*/
+
+:root.xmas {
+  --gold: #b88f3e; --gold-hi: #d9b56b; --gold-ink: #1c1505;
+  --pine: #1d5c3f;
+  --accent: #1d5c3f; --accent-ink: #fbf3de;
+  --accent-soft: color-mix(in srgb, var(--accent) 10%, transparent);
+  --bg: #f7f4ec; --surface: #fffdf8; --raised: #efe9da; --line: #ddd4bf; --ink: #17201b; --muted: #5c655e;
+  --checker-a: #e8e1ce; --checker-b: #f7f4ec;
+}
+:root.xmas[data-theme="dark"] {
+  --gold: #cfa95a; --gold-hi: #e8cf94; --gold-ink: #1c1505;
+  --pine: #2f8a5f;
+  --bg: #060e0b; --surface: #0c1914; --raised: #12241c; --line: #1e3329; --ink: #f1ead8; --muted: #93a39a;
+  --accent: #d9b56b; --accent-ink: #1c1505;
+  --accent-soft: color-mix(in srgb, var(--accent) 11%, transparent);
+  --checker-a: #12241c; --checker-b: #0c1914;
+}
+
+/* ---------- a soft light from above, like a lit window ---------- */
+.xmas body {
+  background-image: radial-gradient(900px 420px at 50% -120px, color-mix(in srgb, var(--gold) 13%, transparent), transparent 70%);
+  background-repeat: no-repeat; background-attachment: scroll;
+}
+:root.xmas:not([data-theme="dark"]) body { background-image: radial-gradient(900px 420px at 50% -120px, color-mix(in srgb, var(--gold) 14%, transparent), transparent 70%); }
+
+/* ---------- header: a fine gold line, nothing hanging off it ---------- */
+.xmas .site-header { border-bottom-color: transparent; }
+.xmas .site-header::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--gold) 70%, transparent) 20%, var(--gold-hi) 50%, color-mix(in srgb, var(--gold) 70%, transparent) 80%, transparent);
+}
+.xmas .brand::before { box-shadow: 0 0 0 1.5px var(--gold), 0 0 0 4px color-mix(in srgb, var(--gold) 18%, transparent); }
+.xmas .top-link[aria-current="page"]::after { background: linear-gradient(90deg, transparent, var(--gold), transparent); height: 1.5px; }
+
+/* ---------- buttons: gold in the dark, evergreen in the light ---------- */
+.xmas .btn-primary { background: linear-gradient(180deg, var(--gold-hi), var(--gold)); color: var(--gold-ink); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 8px 24px -12px color-mix(in srgb, var(--gold) 70%, transparent); }
+.xmas .btn-primary:hover { filter: brightness(1.05); }
+:root.xmas:not([data-theme="dark"]) .btn-primary { background: linear-gradient(180deg, #286f4e, var(--pine)); color: #fbf3de; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2), 0 8px 22px -12px rgb(29 92 63 / 0.7); }
+.xmas .btn-outline:hover { border-color: color-mix(in srgb, var(--gold) 60%, var(--line)); }
+.xmas .btn-dark { background: var(--ink); color: var(--bg); }
+
+/* ---------- links, chips, small marks ---------- */
+.xmas .text-link { color: var(--gold); }
+:root.xmas:not([data-theme="dark"]) .text-link { color: var(--pine); }
+.xmas .choice.on, .xmas .pill.on, .xmas .chip-remove { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.xmas .status.approved, .xmas .notice { background: var(--accent); color: var(--accent-ink); }
+.xmas .settings-icon, .xmas .promo-art-icon, .xmas .auth-points .ph, .xmas .upload-drop-icon { background: color-mix(in srgb, var(--gold) 14%, transparent); color: var(--gold); }
+:root.xmas:not([data-theme="dark"]) .settings-icon, :root.xmas:not([data-theme="dark"]) .promo-art-icon, :root.xmas:not([data-theme="dark"]) .auth-points .ph, :root.xmas:not([data-theme="dark"]) .upload-drop-icon { color: var(--pine); background: color-mix(in srgb, var(--pine) 10%, transparent); }
+.xmas .upload-drop:hover, .xmas .upload-drop.over { border-color: var(--gold); background: color-mix(in srgb, var(--gold) 8%, transparent); }
+.xmas .place-1 .lb-pedestal { background: linear-gradient(180deg, var(--gold-hi), var(--gold)); color: var(--gold-ink); }
+.xmas input[type="range"] { accent-color: var(--accent); }
+.xmas ::selection { background: var(--gold); color: var(--gold-ink); }
+.xmas :focus-visible { outline-color: var(--gold); }
+
+/* ---------- cards: a hairline of gold light on hover ---------- */
+.xmas .tile:hover, .xmas .promo:hover, .xmas .pack-card:hover, .xmas .art-card:hover { border-color: color-mix(in srgb, var(--gold) 65%, var(--line)); box-shadow: 0 14px 34px -22px color-mix(in srgb, var(--gold) 55%, transparent); }
+.xmas .tile-media, .xmas .art-card { background: color-mix(in srgb, var(--raised) 85%, transparent); }
+
+/* ---------- the banner on the home page ---------- */
+.xmas .banner {
+  position: relative; border-color: color-mix(in srgb, var(--gold) 28%, var(--line));
+  background: radial-gradient(80% 140% at 100% 0%, color-mix(in srgb, var(--pine) 26%, transparent), transparent 62%), radial-gradient(60% 100% at 0% 100%, color-mix(in srgb, var(--gold) 9%, transparent), transparent 60%), var(--surface);
+}
+.xmas .banner::before { content: ""; position: absolute; left: 24px; right: 24px; top: 0; height: 1px; pointer-events: none; background: linear-gradient(90deg, transparent, var(--gold-hi), transparent); opacity: 0.8; }
+.xmas .banner h1::after { content: ""; display: block; width: 56px; height: 1.5px; margin-top: 16px; background: linear-gradient(90deg, var(--gold), transparent); }
+
+/* ---------- login card ---------- */
+.xmas .auth { border-color: color-mix(in srgb, var(--gold) 24%, var(--line)); }
+.xmas .auth-side { background: radial-gradient(100% 100% at 0% 0%, color-mix(in srgb, var(--pine) 30%, transparent), transparent 70%), var(--raised); }
+
+/* ---------- snow: fine and soft, drawn on a canvas by js/xmas.js ---------- */
+#snow { position: fixed; inset: 0; z-index: 38; width: 100%; height: 100%; pointer-events: none; }
+
+/* ---------- footer: a gold hairline ---------- */
+.xmas .site-footer { position: relative; border-top-color: transparent; }
+.xmas .site-footer::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--gold) 60%, transparent) 25%, var(--gold-hi) 50%, color-mix(in srgb, var(--gold) 60%, transparent) 75%, transparent);
+}
+.xmas .footer-title { color: var(--gold); letter-spacing: 0.04em; text-transform: uppercase; font-size: 0.6875rem; }
+:root.xmas:not([data-theme="dark"]) .footer-title { color: var(--pine); }
+.xmas .site-footer nav a:hover { color: var(--gold); }
+
+/* ---------- baubles hanging from the header ---------- */
+.xmas .site-header { overflow: visible; }
+.bauble { position: absolute; top: 100%; z-index: 41; width: var(--size, 22px); margin-left: calc(var(--size, 22px) / -2); transform-origin: 50% 0; pointer-events: none; animation: sway 6s ease-in-out infinite; }
+.bauble::before { content: ""; display: block; width: 1px; height: var(--len, 12px); margin: 0 auto; background: color-mix(in srgb, var(--gold) 70%, transparent); }
+.bauble-cap { display: block; width: 36%; height: 4px; margin: 0 auto; border-radius: 2px 2px 1px 1px; background: linear-gradient(var(--gold-hi), var(--gold)); }
+.bauble-ball { display: block; width: var(--size, 22px); height: var(--size, 22px); margin-top: -1px; border-radius: 999px; box-shadow: 0 8px 14px -6px rgb(0 0 0 / 0.5), inset 0 -4px 8px rgb(0 0 0 / 0.25); }
+.bauble-gold .bauble-ball { background: radial-gradient(circle at 32% 28%, #fff4cf 0 7%, var(--gold-hi) 8% 32%, var(--gold) 70%, #7d5d1f); }
+.bauble-pine .bauble-ball { background: radial-gradient(circle at 32% 28%, #d9f3e4 0 6%, #3d9c6c 8% 34%, #1d5c3f 70%, #0d2e20); }
+.bauble-wine .bauble-ball { background: radial-gradient(circle at 32% 28%, #ffe1e4 0 6%, #c2394b 8% 34%, #7d1f2e 70%, #3f0d16); }
+@keyframes sway { 0%, 100% { transform: rotate(2.5deg); } 50% { transform: rotate(-2.5deg); } }
+@media (max-width: 899px) { .bauble { display: none; } }
+
+/* ---------- a small cap on the logo ---------- */
+.xmas .brand { position: relative; }
+.xmas .brand::after {
+  content: ""; position: absolute; left: 0; top: -7px; width: 24px; height: 15px; pointer-events: none; rotate: -16deg;
+  background:
+    radial-gradient(circle at 21px 4px, #fff 0 3px, transparent 3.5px),
+    linear-gradient(#fff, #fff) 0 11px / 18px 4px no-repeat,
+    linear-gradient(135deg, #d63a4c, #9b1f30);
+  clip-path: polygon(0 100%, 6% 40%, 40% 0, 78% 22%, 100% 100%);
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.35));
+}
+
+/* ---------- sparkles in the home banner ---------- */
+.sparkle { position: absolute; z-index: 1; width: var(--s, 12px); height: var(--s, 12px); pointer-events: none; background: var(--gold-hi); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); filter: drop-shadow(0 0 4px color-mix(in srgb, var(--gold) 70%, transparent)); opacity: 0.85; animation: glint 4.2s ease-in-out infinite; }
+@keyframes glint { 0%, 100% { opacity: 0.25; transform: scale(0.7) rotate(0deg); } 50% { opacity: 1; transform: scale(1.05) rotate(18deg); } }
+
+@media (prefers-reduced-motion: reduce) { .bauble, .sparkle { animation: none; } .sparkle { opacity: 0.8; } .bauble { transform: none; } }
